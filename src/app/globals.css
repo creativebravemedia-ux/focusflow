@@ -1,26 +1,141 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-focus: var(--focus);
+  --color-focus-soft: var(--focus-soft);
+  --color-done: var(--done);
+  --color-level-0: var(--level-0);
+  --color-level-1: var(--level-1);
+  --color-level-2: var(--level-2);
+  --color-level-3: var(--level-3);
+  --color-level-4: var(--level-4);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Neutrals lean slightly green so the one accent feels at home. */
+:root {
+  color-scheme: light;
+  --radius: 0.5rem;
+  --background: #fdfdfc;
+  --foreground: #181c1a;
+  --card: #ffffff;
+  --card-foreground: #181c1a;
+  --popover: #ffffff;
+  --popover-foreground: #181c1a;
+  --primary: #1a6b4f;
+  --primary-foreground: #ffffff;
+  --secondary: #eef0ed;
+  --secondary-foreground: #181c1a;
+  --muted: #f1f3f0;
+  --muted-foreground: #5b645f;
+  --accent: #eef0ed;
+  --accent-foreground: #181c1a;
+  --destructive: #b3352b;
+  --warning: #8f5a00;
+  --border: #e3e6e2;
+  --input: #cbd1cc;
+  --ring: #2b8f6b;
+  --sidebar: #f5f6f4;
+  /* Charts: focus time and finished tasks keep their colour everywhere. */
+  --focus: #1f8a66;
+  --focus-soft: #d5ebe1;
+  --done: #4a6fd0;
+  --level-0: #eceeeb;
+  --level-1: #bfe0d1;
+  --level-2: #7fc1a5;
+  --level-3: #3d9c78;
+  --level-4: #17694d;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #121513;
+  --foreground: #e7ebe8;
+  --card: #181c1a;
+  --card-foreground: #e7ebe8;
+  --popover: #1c211e;
+  --popover-foreground: #e7ebe8;
+  --primary: #56bd94;
+  --primary-foreground: #0b1a13;
+  --secondary: #222825;
+  --secondary-foreground: #e7ebe8;
+  --muted: #1e2320;
+  --muted-foreground: #98a29c;
+  --accent: #222825;
+  --accent-foreground: #e7ebe8;
+  --destructive: #f0857a;
+  --warning: #e0ab52;
+  --border: #282e2a;
+  --input: #3b433e;
+  --ring: #56bd94;
+  --sidebar: #0e110f;
+  --focus: #35a37b;
+  --focus-soft: #1c3a2e;
+  --done: #6f8fe6;
+  --level-0: #212623;
+  --level-1: #1d4736;
+  --level-2: #27694f;
+  --level-3: #35a37b;
+  --level-4: #74d6ae;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-sm text-foreground;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
