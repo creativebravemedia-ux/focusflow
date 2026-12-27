@@ -4,6 +4,8 @@
 
 FocusFlow is a free, open-source web app for planning your day, working through tasks with a focus timer, and seeing where your time went. There is no account and no server: everything you enter stays in your browser.
 
+**[Try it live](https://focusflow-nine-delta.vercel.app)**
+
 ![The FocusFlow home page, with today's focus time and task list](docs/screenshots/home-light.png)
 
 ## Features
