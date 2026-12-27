@@ -37,6 +37,7 @@ test("exports, clears and imports", async ({ page }) => {
   await expect(confirm).toBeDisabled();
   await page.getByLabel("Type DELETE to confirm").fill("DELETE");
   await confirm.click();
+  await expect(page.getByText("All data on this device was cleared")).toBeVisible();
   await page.goto("/");
   await expect(page.getByText("Start with one thing")).toBeVisible();
 
@@ -75,7 +76,7 @@ test("rejects bad numbers and applies good ones to the timer", async ({ page }) 
   await length.fill("50");
   await length.press("Enter");
   await expect(page.getByText("Enter 1 minutes or more.")).toBeHidden();
-  await page.goto("/focus");
+  await page.getByRole("link", { name: "Focus", exact: true }).click();
   await expect(page.getByRole("timer")).toHaveText("50:00");
 });
 
