@@ -45,3 +45,20 @@ test("sends nothing to other servers", async ({ page, baseURL }) => {
   for (const path of PAGES) await page.goto(path);
   expect(outside).toEqual([]);
 });
+
+test("chart labels stay on one line", async ({ page }) => {
+  await page.clock.install({ time: new Date(2026, 5, 10, 9, 0, 0) });
+  await page.goto("/focus");
+  await page.getByRole("button", { name: "Start focus" }).click();
+  await expect(page.getByRole("button", { name: "Pause" })).toBeVisible();
+  await page.clock.fastForward("30:00");
+  await expect(page.getByRole("region", { name: "Session history" })).toContainText("Completed");
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/analytics");
+    // The default two-hour goal puts a 1h 30m tick on the axis.
+    const label = page.locator(".recharts-cartesian-axis-tick-label text").filter({ hasText: /1h\s*30m/ });
+    await expect(label.first()).toBeVisible();
+    await expect(label.first().locator("tspan")).toHaveCount(1);
+  }
+});

@@ -55,7 +55,7 @@ export function StatBarChart({
               minTickGap={12}
             />
             <YAxis
-              width={44}
+              width={60}
               ticks={ticks}
               domain={[0, ticks[ticks.length - 1]]}
               tickFormatter={format}

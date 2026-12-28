@@ -51,7 +51,7 @@ Open <http://localhost:3000>. For the production version, run `npm run build` an
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript in strict mode |
 | `npm test` | Unit tests (Vitest) |
-| `npm run test:e2e` | Browser tests (Playwright). Run `npm run build` first, and `npx playwright install chromium` once |
+| `npm run test:e2e` | Browser tests (Playwright). Run `npm run build` first, and `npx playwright install` once |
 
 ## Built with
 

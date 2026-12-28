@@ -10,7 +10,7 @@ For anything larger than a small fix, open an issue first so we can agree on the
 
 ```bash
 npm install
-npx playwright install chromium
+npx playwright install
 npm run dev
 ```
 
@@ -27,6 +27,8 @@ npm run dev
    npm run build
    npm run test:e2e
    ```
+
+   The browser tests run in Chromium, Firefox and WebKit. Add `-- --project chromium` for a quicker run in one.
 
 4. Open a pull request that says what changed and how you checked it.
 
