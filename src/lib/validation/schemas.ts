@@ -1,6 +1,10 @@
 import { z } from "zod";
 import { isValidDateKey } from "@/lib/date";
 
+// Zod can compile schemas with eval, which our Content Security Policy blocks.
+// Without this, Firefox logs a policy error on every page load.
+z.config({ jitless: true });
+
 export const LIMITS = {
   title: 200,
   description: 5000,
